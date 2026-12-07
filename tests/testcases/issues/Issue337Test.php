@@ -1,17 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace horstoeko\zugferd\tests\testcases\issues;
 
 use DateTime;
-use horstoeko\zugferd\tests\TestCase;
-use horstoeko\zugferd\ZugferdProfiles;
-use horstoeko\zugferd\ZugferdDocumentBuilder;
-use horstoeko\zugferd\codelists\ZugferdInvoiceType;
-use horstoeko\zugferd\tests\traits\HandlesXmlTests;
 use horstoeko\zugferd\codelists\ZugferdCurrencyCodes;
+use horstoeko\zugferd\codelists\ZugferdInvoiceType;
+use horstoeko\zugferd\exception\ZugferdInvalidArgumentException;
 use horstoeko\zugferd\exception\ZugferdUnsupportedMimetype;
+use horstoeko\zugferd\tests\TestCase;
+use horstoeko\zugferd\tests\traits\HandlesXmlTests;
+use horstoeko\zugferd\ZugferdDocumentBuilder;
+use horstoeko\zugferd\ZugferdProfiles;
 
-class Issue337Test extends TestCase
+final class Issue337Test extends TestCase
 {
     use HandlesXmlTests;
 
@@ -22,7 +25,7 @@ class Issue337Test extends TestCase
         self::$document->setDocumentInformation(
             'R-2024/00001',
             ZugferdInvoiceType::INVOICE,
-            DateTime::createFromFormat("Ymd", "20241231"),
+            DateTime::createFromFormat('Ymd', '20241231'),
             ZugferdCurrencyCodes::EURO
         );
     }
@@ -72,27 +75,44 @@ class Issue337Test extends TestCase
         self::$document->addDocumentInvoiceSupportingDocumentWithBase64Data('REFDOC-2024/00001-1', '00_AdditionalDocument.unknwon', $this->deliverBase64UnknownMimeType(), 'Attachment 1');
     }
 
+    public function testBase64InvalidData(): void
+    {
+        $this->expectException(ZugferdInvalidArgumentException::class);
+        $this->expectExceptionMessageMatches('/is not valid Base64-encoded data/');
+
+        self::$document->addDocumentInvoiceSupportingDocumentWithBase64Data('REFDOC-2024/00001-1', '00_AdditionalDocument.pdf', $this->deliverInvalidBase64(), 'Attachment 1');
+    }
+
     private function deliverBase64EncodedPdf(): string
     {
         $content = file_get_contents(__DIR__ . '/../../assets/pdf_plain.pdf');
+
         return base64_encode($content);
     }
 
     private function deliverBase64EncodedJpeg(): string
     {
         $content = file_get_contents(__DIR__ . '/../../assets/dummy_picture.jpg');
+
         return base64_encode($content);
     }
 
     private function deliverBase64EncodedCsv(string $filename): string
     {
         $content = file_get_contents($filename);
+
         return base64_encode($content);
     }
 
     private function deliverBase64UnknownMimeType(): string
     {
         $content = file_get_contents(__DIR__ . '/../../assets/xml_dummy.xml');
+
         return base64_encode($content);
+    }
+
+    private function deliverInvalidBase64(): string
+    {
+        return 'This is not valid Base64 data!!';
     }
 }

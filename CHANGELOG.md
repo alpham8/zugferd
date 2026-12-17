@@ -1,3 +1,24 @@
+## v1.0.137
+
+``Previous version v1.0.136``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [d7fd586](https://github.com/horstoeko/zugferd/commit/d7fd586) | 2026-12-15 05:33:48 CET | HorstOeko | [FIX] Include uncompressed file size in embedded PDF attachment parameters () () | [#405](https://github.com/horstoeko/zugferd/issues/405), [#406](https://github.com/horstoeko/zugferd/issues/406)
+
+:exclamation: _There is one internal commit_
+
+## v1.0.136
+
+``Previous version v1.0.135``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :new_moon:  | [85f00b2](https://github.com/horstoeko/zugferd/commit/85f00b2) | 2026-12-08 04:42:43 CET | Thomas | [FIX]: KositValidator - Handle failed scandir before iterating () | [#404](https://github.com/horstoeko/zugferd/issues/404)
+| :new_moon:  | [dbf97d9](https://github.com/horstoeko/zugferd/commit/dbf97d9) | 2026-11-13 05:53:27 CET | HorstOeko | Phpunit () | [#401](https://github.com/horstoeko/zugferd/issues/401)
+
+:exclamation: _There are 8 internal commit(s)_
+
 ## v1.0.135
 
 ``Previous version v1.0.134``
